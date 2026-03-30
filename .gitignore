@@ -1,0 +1,16 @@
+# Compiled binaries
+lex_yacc/tuple_analyzer
+lex_yacc/tuple_analyzer.exe
+
+# Lex/YACC generated files
+lex_yacc/lex.yy.c
+lex_yacc/y.tab.c
+lex_yacc/y.tab.h
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS system files
+.DS_Store

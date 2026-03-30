@@ -1,0 +1,59 @@
+# ============================================================
+# TEST CASES FOR PYTHON TUPLE SYNTAX ANALYZER
+# ============================================================
+
+# ---- VALID TUPLES ----
+
+# 1. Empty tuple
+()
+
+# 2. Single-element tuple (trailing comma required)
+(1,)
+
+# 3. Two-element tuple
+(1, 2)
+
+# 4. Multi-element integer tuple
+(1, 2, 3, 4, 5)
+
+# 5. String tuple
+("hello", "world")
+
+# 6. Mixed types
+(1, "two", x)
+
+# 7. Float tuple
+(3.14, 2.71, 1.41)
+
+# 8. Nested tuple
+(1, (2, 3), 4)
+
+# 9. Tuple of tuples
+((1, 2), (3, 4))
+
+# 10. Deeply nested tuple
+((1, (2, 3)), (4, 5))
+
+# 11. Single string element
+("hello",)
+
+# 12. Identifiers
+(x, y, z)
+
+
+# ---- INVALID TUPLES ----
+
+# 13. Missing closing parenthesis
+# (1, 2, 3
+
+# 14. Missing opening parenthesis
+# 1, 2, 3)
+
+# 15. Comma with no element
+# (,)
+
+# 16. Leading comma
+# (, 1, 2)
+
+# 17. Unmatched parentheses
+# ((1, 2)

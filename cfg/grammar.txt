@@ -1,0 +1,129 @@
+================================================================================
+    CONTEXT-FREE GRAMMAR (CFG) FOR PYTHON TUPLE CREATION
+================================================================================
+
+--------------------------------------------------------------------------------
+1. FORMAL GRAMMAR DEFINITION
+--------------------------------------------------------------------------------
+
+Grammar G = (V, T, P, S)
+
+Where:
+    V (Variables/Non-terminals) = { S, TUPLE, ELEMENTS, ELEMENT, NESTED_TUPLE }
+    T (Terminals)              = { ( , ) , , , NUMBER, STRING, IDENTIFIER }
+    P (Production Rules)       = Listed below
+    S (Start Symbol)           = S
+
+--------------------------------------------------------------------------------
+2. PRODUCTION RULES
+--------------------------------------------------------------------------------
+
+Rule 1:  S             -> TUPLE
+
+Rule 2:  TUPLE         -> ( ELEMENTS )
+Rule 3:  TUPLE         -> ( )
+Rule 4:  TUPLE         -> ( ELEMENT , )
+
+Rule 5:  ELEMENTS      -> ELEMENT
+Rule 6:  ELEMENTS      -> ELEMENTS , ELEMENT
+
+Rule 7:  ELEMENT       -> NUMBER
+Rule 8:  ELEMENT       -> STRING
+Rule 9:  ELEMENT       -> IDENTIFIER
+Rule 10: ELEMENT       -> NESTED_TUPLE
+
+Rule 11: NESTED_TUPLE  -> TUPLE
+
+--------------------------------------------------------------------------------
+3. DETAILED EXPLANATION OF EACH RULE
+--------------------------------------------------------------------------------
+
+Rule 1: S -> TUPLE
+    - This is the start rule.
+    - The grammar begins by recognizing a TUPLE as the top-level construct.
+    - Every valid input must be a tuple.
+
+Rule 2: TUPLE -> ( ELEMENTS )
+    - A tuple is a pair of parentheses enclosing one or more elements.
+    - Example: (1, 2, 3) or ("hello", "world")
+
+Rule 3: TUPLE -> ( )
+    - An empty tuple with no elements.
+    - Example: ()  -> This is a valid empty tuple in Python.
+
+Rule 4: TUPLE -> ( ELEMENT , )
+    - A single-element tuple MUST have a trailing comma.
+    - This distinguishes a tuple from a parenthesized expression.
+    - Example: (5,) is a tuple, but (5) is just the number 5.
+
+Rule 5: ELEMENTS -> ELEMENT
+    - Base case: a list of elements can be a single element.
+    - This handles the simplest multi-element scenario.
+
+Rule 6: ELEMENTS -> ELEMENTS , ELEMENT
+    - Recursive rule: elements can be expanded by appending more elements
+      separated by commas.
+    - This allows tuples of arbitrary length: (1, 2, 3, 4, ..., n)
+
+Rule 7: ELEMENT -> NUMBER
+    - An element can be a numeric literal (integer or float).
+    - Examples: 42, 3.14, -7
+
+Rule 8: ELEMENT -> STRING
+    - An element can be a string literal enclosed in quotes.
+    - Examples: "hello", 'world'
+
+Rule 9: ELEMENT -> IDENTIFIER
+    - An element can be a variable name (identifier).
+    - Examples: x, my_var, data
+
+Rule 10: ELEMENT -> NESTED_TUPLE
+    - An element can itself be a tuple, allowing nesting.
+    - Example: (1, (2, 3), 4)
+
+Rule 11: NESTED_TUPLE -> TUPLE
+    - A nested tuple follows the same rules as a regular tuple.
+    - This creates recursion, allowing unlimited nesting depth.
+    - Example: ((1, 2), (3, (4, 5)))
+
+--------------------------------------------------------------------------------
+4. EXAMPLES
+--------------------------------------------------------------------------------
+
+Valid Tuples:
+    ()                          -> Rule 3 (empty tuple)
+    (1,)                        -> Rule 4 (single-element tuple)
+    (1, 2, 3)                   -> Rule 2, 6 (multi-element tuple)
+    ("hello", "world")          -> Rule 2, 8 (string tuple)
+    (1, "two", x)               -> Rule 2, 7, 8, 9 (mixed types)
+    (1, (2, 3), 4)              -> Rule 2, 10, 11 (nested tuple)
+    ((1, 2), (3, 4))            -> Rule 2, 10 (tuple of tuples)
+
+Invalid Tuples:
+    (1, 2, 3                    -> Missing closing parenthesis
+    1, 2, 3)                    -> Missing opening parenthesis
+    (,)                         -> Comma without any element
+    (, 1, 2)                    -> Leading comma with no element
+    ((1, 2)                     -> Unmatched parentheses
+
+--------------------------------------------------------------------------------
+5. DERIVATION EXAMPLE: (1, "hello", (3, 4))
+--------------------------------------------------------------------------------
+
+S
+-> TUPLE                                            [Rule 1]
+-> ( ELEMENTS )                                     [Rule 2]
+-> ( ELEMENTS , ELEMENT )                           [Rule 6]
+-> ( ELEMENTS , NESTED_TUPLE )                      [Rule 10]
+-> ( ELEMENTS , TUPLE )                             [Rule 11]
+-> ( ELEMENTS , ( ELEMENTS ) )                      [Rule 2]
+-> ( ELEMENTS , ( ELEMENTS , ELEMENT ) )            [Rule 6]
+-> ( ELEMENTS , ( ELEMENTS , NUMBER ) )             [Rule 7]
+-> ( ELEMENTS , ( ELEMENT , NUMBER ) )              [Rule 5]
+-> ( ELEMENTS , ( NUMBER , NUMBER ) )               [Rule 7]
+-> ( ELEMENTS , ( 3 , 4 ) )                         [Terminal]
+-> ( ELEMENT , STRING , ( 3 , 4 ) )                 [Rule 6, 5]
+-> ( NUMBER , STRING , ( 3 , 4 ) )                  [Rule 7, 8]
+-> ( 1 , "hello" , ( 3 , 4 ) )                      [Terminal]
+
+================================================================================
