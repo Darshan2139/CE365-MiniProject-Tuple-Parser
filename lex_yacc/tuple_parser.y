@@ -137,6 +137,10 @@ int main() {
     printf("  " BOLD CYAN "  +======================================================+" RESET "\n");
     printf("  " BOLD CYAN "  |" RESET BOLD WHITE "    PYTHON TUPLE SYNTAX ANALYZER  (Lex & YACC)       " RESET BOLD CYAN "|" RESET "\n");
     printf("  " BOLD CYAN "  |" RESET DIM "    Compiler Construction Mini Project               " RESET BOLD CYAN "|" RESET "\n");
+    printf("  " BOLD CYAN "  +------------------------------------------------------+" RESET "\n");
+    printf("  " BOLD CYAN "  |" RESET "  " BOLD YELLOW "Created by   :" RESET " " WHITE "23CE051 - Darshan Kachhiya             " RESET "  " BOLD CYAN "|" RESET "\n");
+    printf("  " BOLD CYAN "  |" RESET "  " BOLD YELLOW "Contributed  :" RESET " " WHITE "23CE050 - Samarth Kachhadiya           " RESET "  " BOLD CYAN "|" RESET "\n");
+    printf("  " BOLD CYAN "  |" RESET "  " BOLD YELLOW "             :" RESET " " WHITE "23CE059 - Aryan Kotak                  " RESET "  " BOLD CYAN "|" RESET "\n");
     printf("  " BOLD CYAN "  +======================================================+" RESET "\n");
     printf("\n");
 
@@ -172,6 +176,12 @@ int main() {
         printf("\n  " BOLD RED "  Parsing failed." RESET "\n");
     }
 
-    printf("\n  " BOLD CYAN "  +======================================================+" RESET "\n\n");
+    printf("\n  " BOLD CYAN "  +======================================================+" RESET "\n");
+    printf("  " BOLD CYAN "  |" RESET BOLD WHITE "  Goodbye! Thank you for using Tuple Analyzer        " RESET BOLD CYAN "|" RESET "\n");
+    printf("  " BOLD CYAN "  +------------------------------------------------------+" RESET "\n");
+    printf("  " BOLD CYAN "  |" RESET "  " BOLD YELLOW "Created by   :" RESET " " WHITE "23CE051 - Darshan Kachhiya             " RESET "  " BOLD CYAN "|" RESET "\n");
+    printf("  " BOLD CYAN "  |" RESET "  " BOLD YELLOW "Contributed  :" RESET " " WHITE "23CE050 - Samarth Kachhadiya           " RESET "  " BOLD CYAN "|" RESET "\n");
+    printf("  " BOLD CYAN "  |" RESET "  " BOLD YELLOW "             :" RESET " " WHITE "23CE059 - Aryan Kotak                  " RESET "  " BOLD CYAN "|" RESET "\n");
+    printf("  " BOLD CYAN "  +======================================================+" RESET "\n\n");
     return result;
 }

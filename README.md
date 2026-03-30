@@ -1,6 +1,13 @@
 # Compiler Construction Mini Project
 ## Topic: Tuple Creation in Python
 
+---
+
+> **Created by &nbsp;&nbsp;&nbsp;:** 23CE051 - Darshan Kachhiya
+> **Contributed :** 23CE050 - Samarth Kachhadiya &nbsp;|&nbsp; 23CE059 - Aryan Kotak
+
+---
+
 ### Project Structure
 
 ```

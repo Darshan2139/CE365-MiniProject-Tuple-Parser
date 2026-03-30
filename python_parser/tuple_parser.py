@@ -243,11 +243,15 @@ class Parser:
 C = Color
 
 def print_banner():
-    """Print the main title banner."""
+    """Print the main title banner with watermark."""
     print()
     print(f"  {C.BOLD}{C.CYAN}+{'='*58}+{C.RESET}")
     print(f"  {C.BOLD}{C.CYAN}|{C.RESET}{C.BOLD}{C.WHITE}       PYTHON TUPLE SYNTAX ANALYZER                      {C.RESET}{C.BOLD}{C.CYAN}|{C.RESET}")
     print(f"  {C.BOLD}{C.CYAN}|{C.RESET}{C.DIM}       Compiler Construction Mini Project                {C.RESET}{C.BOLD}{C.CYAN}|{C.RESET}")
+    print(f"  {C.BOLD}{C.CYAN}+{'-'*58}+{C.RESET}")
+    print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}Created by   :{C.RESET} {C.WHITE}23CE051 - Darshan Kachhiya             {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+    print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}Contributed  :{C.RESET} {C.WHITE}23CE050 - Samarth Kachhadiya           {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+    print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}             :{C.RESET} {C.WHITE}23CE059 - Aryan Kotak                  {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
     print(f"  {C.BOLD}{C.CYAN}+{'='*58}+{C.RESET}")
     print()
 
@@ -376,12 +380,26 @@ if __name__ == "__main__":
         try:
             user_input = input(f"\n  {C.BOLD}{C.YELLOW}  >> {C.RESET}").strip()
             if user_input.lower() in ('quit', 'exit', 'q'):
-                print(f"\n  {C.BOLD}{C.CYAN}  Goodbye! {C.RESET}")
+                print()
+                print(f"  {C.BOLD}{C.CYAN}+{'='*58}+{C.RESET}")
+                print(f"  {C.BOLD}{C.CYAN}|{C.RESET}{C.BOLD}{C.WHITE}  Goodbye! Thank you for using Tuple Analyzer        {C.RESET}{C.BOLD}{C.CYAN}|{C.RESET}")
+                print(f"  {C.BOLD}{C.CYAN}+{'-'*58}+{C.RESET}")
+                print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}Created by   :{C.RESET} {C.WHITE}23CE051 - Darshan Kachhiya             {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+                print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}Contributed  :{C.RESET} {C.WHITE}23CE050 - Samarth Kachhadiya           {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+                print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}             :{C.RESET} {C.WHITE}23CE059 - Aryan Kotak                  {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+                print(f"  {C.BOLD}{C.CYAN}+{'='*58}+{C.RESET}")
                 print()
                 break
             if user_input:
                 analyze_tuple(user_input)
         except (EOFError, KeyboardInterrupt):
-            print(f"\n\n  {C.BOLD}{C.CYAN}  Goodbye! {C.RESET}")
+            print()
+            print(f"  {C.BOLD}{C.CYAN}+{'='*58}+{C.RESET}")
+            print(f"  {C.BOLD}{C.CYAN}|{C.RESET}{C.BOLD}{C.WHITE}  Goodbye! Thank you for using Tuple Analyzer        {C.RESET}{C.BOLD}{C.CYAN}|{C.RESET}")
+            print(f"  {C.BOLD}{C.CYAN}+{'-'*58}+{C.RESET}")
+            print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}Created by   :{C.RESET} {C.WHITE}23CE051 - Darshan Kachhiya             {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+            print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}Contributed  :{C.RESET} {C.WHITE}23CE050 - Samarth Kachhadiya           {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+            print(f"  {C.BOLD}{C.CYAN}|{C.RESET}  {C.BOLD}{C.YELLOW}             :{C.RESET} {C.WHITE}23CE059 - Aryan Kotak                  {C.RESET}  {C.BOLD}{C.CYAN}|{C.RESET}")
+            print(f"  {C.BOLD}{C.CYAN}+{'='*58}+{C.RESET}")
             print()
             break
