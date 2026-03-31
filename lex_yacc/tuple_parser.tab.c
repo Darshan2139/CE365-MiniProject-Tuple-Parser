@@ -451,7 +451,7 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  11
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   15
+#define YYLAST   16
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  10
@@ -460,7 +460,7 @@ union yyalloc
 /* YYNRULES -- Number of rules.  */
 #define YYNRULES  11
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  16
+#define YYNSTATES  17
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   263
@@ -510,7 +510,7 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    29,    29,    38,    41,    47,    50,    53,    59,    65,
+       0,    29,    29,    38,    41,    44,    50,    53,    59,    65,
       71,    77
 };
 #endif
@@ -553,8 +553,8 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      -1,    -3,     7,     5,    -7,    -7,    -7,    -7,    -7,     8,
-      -7,    -7,    -7,    -7,     3,    -7
+      -1,    -3,    14,     6,    -7,    -7,    -7,    -7,    -7,     8,
+      -7,    -7,    -7,    -7,     3,    -7,    -7
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -563,13 +563,13 @@ static const yytype_int8 yypact[] =
 static const yytype_int8 yydefact[] =
 {
        0,     0,     0,     0,     3,     8,     9,    10,    11,     0,
-       5,     1,     2,     4,     7,     6
+       6,     1,     2,     4,     0,     5,     7
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -7,    -7,    15,    -7,    -6
+      -7,    -7,    16,    -7,    -6
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
@@ -583,14 +583,14 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-       1,     4,     1,     5,     6,     7,     1,    11,    15,     5,
-       6,     7,    13,    14,    12,     3
+       1,     4,     1,     5,     6,     7,     1,    15,    16,     5,
+       6,     7,    13,    14,    11,    12,     3
 };
 
 static const yytype_int8 yycheck[] =
 {
-       3,     4,     3,     6,     7,     8,     3,     0,    14,     6,
-       7,     8,     4,     5,     9,     0
+       3,     4,     3,     6,     7,     8,     3,     4,    14,     6,
+       7,     8,     4,     5,     0,     9,     0
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
@@ -598,20 +598,20 @@ static const yytype_int8 yycheck[] =
 static const yytype_int8 yystos[] =
 {
        0,     3,    11,    12,     4,     6,     7,     8,    12,    13,
-      14,     0,     9,     4,     5,    14
+      14,     0,     9,     4,     5,     4,    14
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    10,    11,    12,    12,    13,    13,    13,    14,    14,
+       0,    10,    11,    12,    12,    12,    13,    13,    14,    14,
       14,    14
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
-       0,     2,     2,     2,     3,     1,     3,     2,     1,     1,
+       0,     2,     2,     2,     3,     4,     1,     3,     1,     1,
        1,     1
 };
 
@@ -1096,21 +1096,21 @@ yyreduce:
 #line 1097 "tuple_parser.tab.c"
     break;
 
-  case 5: /* element_list: element  */
-#line 48 "tuple_parser.y"
-        { printf("         " YELLOW "REDUCE" RESET "  ELEMENT_LIST -> ELEMENT\n"); }
+  case 5: /* tuple: LPAREN element_list COMMA RPAREN  */
+#line 45 "tuple_parser.y"
+        { printf("         " YELLOW "REDUCE" RESET "  TUPLE -> ( ELEMENT_LIST , )\n"); }
 #line 1103 "tuple_parser.tab.c"
     break;
 
-  case 6: /* element_list: element_list COMMA element  */
+  case 6: /* element_list: element  */
 #line 51 "tuple_parser.y"
-        { printf("         " YELLOW "REDUCE" RESET "  ELEMENT_LIST -> ELEMENT_LIST , ELEMENT\n"); }
+        { printf("         " YELLOW "REDUCE" RESET "  ELEMENT_LIST -> ELEMENT\n"); }
 #line 1109 "tuple_parser.tab.c"
     break;
 
-  case 7: /* element_list: element_list COMMA  */
+  case 7: /* element_list: element_list COMMA element  */
 #line 54 "tuple_parser.y"
-        { printf("         " YELLOW "REDUCE" RESET "  ELEMENT_LIST -> ELEMENT_LIST ,\n"); }
+        { printf("         " YELLOW "REDUCE" RESET "  ELEMENT_LIST -> ELEMENT_LIST , ELEMENT\n"); }
 #line 1115 "tuple_parser.tab.c"
     break;
 

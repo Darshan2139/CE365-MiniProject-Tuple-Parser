@@ -40,6 +40,9 @@ tuple:
 
     | LPAREN element_list RPAREN
         { printf("         " YELLOW "REDUCE" RESET "  TUPLE -> ( ELEMENT_LIST )\n"); }
+
+    | LPAREN element_list COMMA RPAREN
+        { printf("         " YELLOW "REDUCE" RESET "  TUPLE -> ( ELEMENT_LIST , )\n"); }
 ;
 
 /* ---------- ELEMENT LIST ---------- */
@@ -49,9 +52,6 @@ element_list:
 
     | element_list COMMA element
         { printf("         " YELLOW "REDUCE" RESET "  ELEMENT_LIST -> ELEMENT_LIST , ELEMENT\n"); }
-
-    | element_list COMMA
-        { printf("         " YELLOW "REDUCE" RESET "  ELEMENT_LIST -> ELEMENT_LIST ,\n"); }
 ;
 
 /* ---------- ELEMENT ---------- */
