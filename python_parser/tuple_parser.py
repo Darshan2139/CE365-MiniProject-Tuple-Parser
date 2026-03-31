@@ -319,6 +319,7 @@ def analyze_tuple(input_string, test_num=None):
         print(f"    {C.BOLD}{C.GREEN}  |  OUTPUT : {C.WHITE}{str(result).ljust(35)}{C.GREEN}|{C.RESET}")
         print(f"    {C.BOLD}{C.GREEN}  |  TYPE   : {C.WHITE}{type(result).__name__.ljust(35)}{C.GREEN}|{C.RESET}")
         print(f"    {C.BOLD}{C.GREEN}  +----------------------------------------------+{C.RESET}")
+        return True
 
     except SyntaxError as e:
         print(f"\n  {C.BOLD}{C.BLUE}  [RESULT]{C.RESET}")
@@ -327,6 +328,7 @@ def analyze_tuple(input_string, test_num=None):
         err_msg = str(e)[:35].ljust(35)
         print(f"    {C.BOLD}{C.RED}  |  ERROR  : {C.WHITE}{err_msg}{C.RED}|{C.RESET}")
         print(f"    {C.BOLD}{C.RED}  +----------------------------------------------+{C.RESET}")
+        return False
 
 
 if __name__ == "__main__":
@@ -346,8 +348,10 @@ if __name__ == "__main__":
         "(3.14, 2.71)",                # float tuple
     ]
 
+    valid_passed = 0
     for i, t in enumerate(valid_tuples, 1):
-        analyze_tuple(t, test_num=i)
+        if analyze_tuple(t, test_num=i):
+            valid_passed += 1
 
     # --- Invalid Tuples ---
     print_section("INVALID TUPLE EXAMPLES", C.RED)
@@ -358,16 +362,21 @@ if __name__ == "__main__":
         "(,)",                         # comma with no element
     ]
 
+    invalid_passed = 0
     for i, t in enumerate(invalid_tuples, len(valid_tuples) + 1):
-        analyze_tuple(t, test_num=i)
+        if not analyze_tuple(t, test_num=i):
+            invalid_passed += 1
 
     # --- Summary ---
     total = len(valid_tuples) + len(invalid_tuples)
     print_section("TEST SUMMARY", C.CYAN)
-    print(f"\n    {C.GREEN}  Passed (Valid)   : {len(valid_tuples)} tests{C.RESET}")
-    print(f"    {C.RED}  Passed (Invalid) : {len(invalid_tuples)} tests{C.RESET}")
-    print(f"    {C.BOLD}{C.WHITE}  Total            : {total} tests{C.RESET}")
-    print(f"    {C.BOLD}{C.GREEN}  All tests passed!{C.RESET}")
+    print(f"\n    {C.GREEN}  Passed (Valid)   : {valid_passed}/{len(valid_tuples)} tests{C.RESET}")
+    print(f"    {C.RED}  Passed (Invalid) : {invalid_passed}/{len(invalid_tuples)} tests{C.RESET}")
+    print(f"    {C.BOLD}{C.WHITE}  Total            : {valid_passed + invalid_passed}/{total} tests{C.RESET}")
+    if valid_passed == len(valid_tuples) and invalid_passed == len(invalid_tuples):
+        print(f"    {C.BOLD}{C.GREEN}  All tests passed!{C.RESET}")
+    else:
+        print(f"    {C.BOLD}{C.RED}  Some tests failed!{C.RESET}")
 
     # --- Interactive Mode ---
     print()
